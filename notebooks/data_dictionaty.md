@@ -37,8 +37,8 @@
 ## 4. Environmental Measurements*
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
-| `temperature` | `float64` | | °C | |
-| `light` | `float64` | | | |
+| `temperature` | `float64` | Environmental temperature read by device* | °C | |
+| `light` | `float64` | Environmental light read by device | % | |
 
 ## 5. Environmental Measurements Weather API
 
@@ -48,7 +48,7 @@
 | `weather_humidity` | `float64` | Humidity | % | |
 | `weather_pressure` | `float64` | Atmospheric pressure | hPa | |
 | `weather_rain_1h` | `float64` | Rainfall within the last hour | mm | |
-| `weather_temperature` | `float64` | Outside temperature | °C | |
+| `weather_temperature` | `float64` | Environmental temperature read by API | °C | |
 | `weather_temperature_feels_like` | `float64` | Outside temperature relative to what it feels like | °C | |
 | `weather_temperature_max` | `float64` | Maximum temperature within time interval | °C | |
 | `weather_temperature_min` | `float64` | Minimum temperature within time interval | °C | |
@@ -62,14 +62,14 @@
 |---|---|---|---|---|
 | `fw_version` | `float64` | Firmware version. | - | |
 | `hw_version` | `float64` | Hardware version. | - | |
-| `cpu_disk` | `float64` | | | |
-| `cpu_disk_gb` | `float64` | | | |
-| `cpu_load` | `float64` | | | |
-| `cpu_memory_free` | `float64` | Available memory space. | %* | |
-| `cpu_swap_free` | `float64` | Available swap space. | %* | |
+| `cpu_disk` | `float64` | Disk usage (percentage) | % | |
+| `cpu_disk_gb` | `float64` | Disk usage (gigabytes) | Gb | |
+| `cpu_load` | `float64` | CPU load | % or linux load average?* | |
+| `cpu_memory_free` | `float64` | Available memory space. | % | |
+| `cpu_swap_free` | `float64` | Available swap space. | % | |
 | `cpu_temperature` | `float64` | Temperature of CPU. | °C | |
-| `reboot` | `float64` | | | |
-| `recover` | `float64` | | | |
+| `reboot` | `float64` | Boolean, indicates wether device rebooted or not (1 = True, NaN = False). | - | |
+| `recover` | `float64` | Boolean, indicates that measurement was stored via CSV import process (1 = True, NaN = False). | - | |
 
 ## 7. Network and Connectivity
 
