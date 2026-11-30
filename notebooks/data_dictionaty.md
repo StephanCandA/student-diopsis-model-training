@@ -77,10 +77,11 @@
 
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
-| `gps_lat` | `float64` | GPS latitude. | ° | |
-| `gps_lon` | `float64` | GPS longitude. | ° | |
-| `lat` | `float64` | Latitude. | ° | |
-| `lon` | `float64` | Longitude. | ° | |
+| `gps_lat` | `float64` | GPS latitude from device. | ° | |
+| `gps_lon` | `float64` | GPS longitude from device. | ° | |
+| `lat` | `float64` | Manually configured latitude. | ° | |
+| `lon` | `float64` | Manually congiruded longitude. | ° | |
+
 
 \* Units are indications based on common conventions and should be verified against the device or API documentation.
 
