@@ -5,12 +5,15 @@ dependencies:
   - python=3.12
   - pip
   - numpy
-  - pandas
   - scipy
+  - pandas
   - scikit-learn
   - matplotlib
   - jupyterlab
   - ipykernel
+  - pyzmq
+  - tornado
+  - jupyter_client
   - pillow
   - pyyaml
   - graphviz

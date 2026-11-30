@@ -34,25 +34,29 @@
 | `led_channel_0_dc` – `led_channel_9_dc` | `float64` | LED duty cycle per wavelength channel. 0 = off, 50 = on for half of the time, 100 = continuously on. | % | |
 | `led_pwm_freq_hz` | `float64` | PWM frequency of the LED control. | Hz | |
 
-## 4. Environmental Measurements
-
+## 4. Environmental Measurements*
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
 | `temperature` | `float64` | | °C | |
 | `light` | `float64` | | | |
-| `weather_cloudiness` | `float64` | | % | |
-| `weather_humidity` | `float64` | | % | |
-| `weather_pressure` | `float64` | | hPa | |
-| `weather_rain_1h` | `float64` | | mm | |
-| `weather_temperature` | `float64` | | °C | |
-| `weather_temperature_feels_like` | `float64` | | °C | |
-| `weather_temperature_max` | `float64` | | °C | |
-| `weather_temperature_min` | `float64` | | °C | |
-| `weather_wind_degrees` | `float64` | | ° | |
-| `weather_wind_gust` | `float64` | | m/s* | |
-| `weather_wind_speed` | `float64` | | m/s* | |
 
-## 5. System and Hardware Monitoring
+## 5. Environmental Measurements Weather API
+
+| Column | Type | Description | Unit | Relevance for failure prediction |
+|---|---|---|---|---|
+| `weather_cloudiness` | `float64` | Cloud cover | % | |
+| `weather_humidity` | `float64` | Humidity | % | |
+| `weather_pressure` | `float64` | Atmospheric pressure | hPa | |
+| `weather_rain_1h` | `float64` | Rainfall within the last hour | mm | |
+| `weather_temperature` | `float64` | Outside temperature | °C | |
+| `weather_temperature_feels_like` | `float64` | Outside temperature relative to what it feels like | °C | |
+| `weather_temperature_max` | `float64` | Maximum temperature within time interval | °C | |
+| `weather_temperature_min` | `float64` | Minimum temperature within time interval | °C | |
+| `weather_wind_degrees` | `float64` | Wind direction (0 = north, 90 = east) | ° | |
+| `weather_wind_gust` | `float64` | Wind gust speed | m/s | |
+| `weather_wind_speed` | `float64` | Wind speed | m/s | |
+
+## 6. System and Hardware Monitoring *
 
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
@@ -67,13 +71,13 @@
 | `reboot` | `float64` | | | |
 | `recover` | `float64` | | | |
 
-## 6. Network and Connectivity
+## 7. Network and Connectivity
 
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
 | `active_wifi_rssi` | `float64` | Signal strength of the active Wi-Fi connection. | dBm | |
 
-## 7. GPS and Location Data
+## 8. GPS and Location Data
 
 | Column | Type | Description | Unit | Relevance for failure prediction |
 |---|---|---|---|---|
