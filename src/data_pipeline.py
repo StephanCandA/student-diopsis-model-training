@@ -54,6 +54,8 @@ def parse_photo_datetime(df):
     """
     Parse photo_name using YYYYMMDDHHMMSS.
     """
+    df = df.copy()
+
     df["_time"] = pd.to_datetime(df["_time"], utc=True)
 
     # Parse photo timestamp from filename format YYYYMMDDHHMMSS
@@ -69,9 +71,30 @@ def parse_photo_datetime(df):
 
     return df
 
+def filter_test_cameras(df):
+    """
+    Remove test and development cameras based on device_name.
+
+    Matching is case-insensitive.
+    """
+    df = df.copy()
+
+    if "device_name" not in df.columns:
+        return df
+
+    exclude_pattern = r"test|development"
+
+    mask = (
+        df["device_name"]
+        .astype("string")
+        .str.contains(exclude_pattern, case=False, na=False)
+    )
+
+    return df.loc[~mask].copy()
 
 # Complete cleaning pipeline
 pipeline = Pipeline(steps=[
+    ("filter_test_cameras", FunctionTransformer(filter_test_cameras, validate=False)),
     ("normalize_datetime", FunctionTransformer(normalize_datetime, validate=False)),
     ("drop_duplicates", FunctionTransformer(drop_duplicates, validate=False)),
     ("parse_photo_datetime", FunctionTransformer(parse_photo_datetime, validate=False)),
