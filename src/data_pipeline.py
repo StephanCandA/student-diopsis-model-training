@@ -89,13 +89,8 @@ def parse_photo_datetime(df):
                 .dt.tz_convert("UTC")
             )
 
-        week_start = df["_time"].min()
-        week_end = df["_time"].max()
-
-        df["is_photo_outlier"] = (
-            (df["photo_name_dt"] < week_start) |
-            (df["photo_name_dt"] > week_end)
-        )
+        week_start, week_end = df["_time"].min(), df["_time"].max()
+        df["is_photo_outlier"] = ((df["photo_name_dt"] < week_start) |(df["photo_name_dt"] > week_end))
 
     return df
 
