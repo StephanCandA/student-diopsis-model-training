@@ -67,7 +67,7 @@ def parse_photo_datetime(df):
 
     # Convert local time to UTC
     photo = photo.dt.tz_localize("Europe/Amsterdam")
-    df["photo_name"] = photo.dt.tz_convert("UTC")
+    df["photo_name_dt"] = photo.dt.tz_convert("UTC")
 
     return df
 
