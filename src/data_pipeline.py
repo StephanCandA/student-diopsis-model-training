@@ -53,44 +53,19 @@ def drop_duplicates(df):
 def parse_photo_datetime(df):
     """
     Parse photo_name using YYYYMMDDHHMMSS.
-
-    Timestamps that appear to use Europe/Amsterdam local time
-    are converted to UTC when they are more than 30 minutes
-    ahead of the upload timestamp.
     """
-    df = df.copy()
+    df["_time"] = pd.to_datetime(df["_time"], utc=True)
 
-    if "photo_name" not in df.columns:
-        return df
-
-    df["photo_name_dt"] = pd.to_datetime(
-        df["photo_name"].astype("string"),
+    # Parse photo timestamp from filename format YYYYMMDDHHMMSS
+    photo = pd.to_datetime(
+        df["photo_name"].astype("Int64").astype(str),
         format="%Y%m%d%H%M%S",
-        errors="coerce",
-        utc=True
+        errors="coerce"
     )
 
-    if "_time" in df.columns:
-        delay_hours = (
-            df["_time"] - df["photo_name_dt"]
-        ).dt.total_seconds() / 3600
-
-        local_tz_row_mask = (delay_hours < -0.5).fillna(False)
-
-        if local_tz_row_mask.any():
-            df.loc[local_tz_row_mask, "photo_name_dt"] = (
-                df.loc[local_tz_row_mask, "photo_name_dt"]
-                .dt.tz_localize(None)
-                .dt.tz_localize(
-                    "Europe/Amsterdam",
-                    ambiguous="NaT",
-                    nonexistent="NaT"
-                )
-                .dt.tz_convert("UTC")
-            )
-
-        week_start, week_end = df["_time"].min(), df["_time"].max()
-        df["is_photo_outlier"] = ((df["photo_name_dt"] < week_start) |(df["photo_name_dt"] > week_end))
+    # Convert local time to UTC
+    photo = photo.dt.tz_localize("Europe/Amsterdam")
+    df["photo_name"] = photo.dt.tz_convert("UTC")
 
     return df
 
